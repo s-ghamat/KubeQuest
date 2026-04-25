@@ -1,0 +1,32 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: k8srequiredrecommendedlabels
+  labels:
+    app.kubernetes.io/name: gatekeeper
+    app.kubernetes.io/component: policy
+    app.kubernetes.io/part-of: kubequest
+    app.kubernetes.io/managed-by: kustomize
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sRequiredRecommendedLabels
+      validation:
+        openAPIV3Schema:
+          type: object
+          properties:
+            labels:
+              type: array
+              items:
+                type: string
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package k8srequiredrecommendedlabels
+
+        violation[{"msg": msg}] {
+          required := input.parameters.labels[_]
+          not input.review.object.metadata.labels[required]
+          msg := sprintf("missing recommended Kubernetes label: %s", [required])
+        }

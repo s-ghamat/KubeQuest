@@ -1,0 +1,15 @@
+image:
+  repository: ghcr.io/example/kubequest-laravel
+  tag: "1.0.0"
+
+secretEnv:
+  APP_KEY: "base64:replace-me-with-a-real-laravel-key"
+
+database:
+  password: replace-me-with-a-real-db-password
+  rootPassword: replace-me-with-a-real-root-db-password
+
+ingress:
+  annotations:
+    nginx.ingress.kubernetes.io/auth-url: "https://auth.kubequest.local/oauth2/auth"
+    nginx.ingress.kubernetes.io/auth-signin: "https://auth.kubequest.local/oauth2/start?rd=$scheme://$host$request_uri"

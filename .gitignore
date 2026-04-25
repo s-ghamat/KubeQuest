@@ -1,0 +1,4 @@
+infrastructure/**/charts/
+clusters/**/charts/
+*.tmp
+.DS_Store

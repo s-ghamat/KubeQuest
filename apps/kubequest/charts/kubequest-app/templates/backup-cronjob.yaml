@@ -1,0 +1,59 @@
+{{- if .Values.backup.enabled -}}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "kubequest-app.fullname" . }}-db-backup
+  labels:
+    {{- include "kubequest-app.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            {{- include "kubequest-app.selectorLabels" . | nindent 12 }}
+            app.kubernetes.io/part-of: kubequest
+            app.kubernetes.io/managed-by: {{ .Release.Service }}
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: mysql-dump
+              image: {{ .Values.backup.image }}
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: MYSQL_PWD
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "kubequest-app.fullname" . }}-db
+                      key: mysql-password
+                - name: MYSQL_HOST
+                  value: {{ printf "%s-mysql" (include "kubequest-app.fullname" .) | quote }}
+                - name: MYSQL_DATABASE
+                  value: {{ .Values.database.name | quote }}
+                - name: MYSQL_USER
+                  value: {{ .Values.database.user | quote }}
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  backup="/backups/{{ .Values.database.name }}-$(date +%Y%m%d-%H%M%S).sql.gz"
+                  mysqldump -h "$MYSQL_HOST" -u "$MYSQL_USER" "$MYSQL_DATABASE" | gzip > "$backup"
+                  find /backups -name "*.sql.gz" -mtime +{{ .Values.backup.retentionDays }} -delete
+              volumeMounts:
+                - name: backups
+                  mountPath: /backups
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  cpu: 250m
+                  memory: 256Mi
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: {{ include "kubequest-app.fullname" . }}-backups
+{{- end }}

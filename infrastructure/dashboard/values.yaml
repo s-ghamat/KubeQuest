@@ -1,0 +1,54 @@
+app:
+  ingress:
+    enabled: true
+    hosts:
+      - dashboard.kubequest.local
+    ingressClassName: nginx
+    useDefaultIngressClass: false
+    pathType: Prefix
+    annotations:
+      nginx.ingress.kubernetes.io/auth-url: "https://auth.kubequest.local/oauth2/auth"
+      nginx.ingress.kubernetes.io/auth-signin: "https://auth.kubequest.local/oauth2/start?rd=$scheme://$host$request_uri"
+  settings:
+    global:
+      clusterName: kubequest
+api:
+  containers:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+web:
+  containers:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+auth:
+  containers:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+metricsScraper:
+  containers:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+kong:
+  proxy:
+    http:
+      enabled: true
