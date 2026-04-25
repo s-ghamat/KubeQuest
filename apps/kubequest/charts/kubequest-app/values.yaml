@@ -40,6 +40,13 @@ ingress:
   path: /
   annotations: {}
 
+networkPolicy:
+  enabled: true
+  ingressNamespaceLabels:
+    app.kubernetes.io/name: ingress-nginx
+  dnsNamespaceLabels:
+    kubernetes.io/metadata.name: kube-system
+
 resources:
   requests:
     cpu: 100m

@@ -46,6 +46,7 @@ kustomize build --enable-helm apps/kubequest/gitops/overlays/dev | kubectl apply
 kubectl get pods -n kubequest-app
 kubectl logs job/kubequest-app-migrate -n kubequest-app
 kubectl get hpa -n kubequest-app
+kubectl get networkpolicy -n kubequest-app
 kubectl rollout status deployment/kubequest-app -n kubequest-app
 curl -H "Host: app.kubequest.local" http://INGRESS_IP/health
 ```
