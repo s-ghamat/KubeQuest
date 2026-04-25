@@ -77,8 +77,16 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: storage
+              mountPath: /var/www/html/storage
+            - name: bootstrap-cache
+              mountPath: /var/www/html/bootstrap/cache
       volumes:
         - name: tmp
+          emptyDir: {}
+        - name: storage
+          emptyDir: {}
+        - name: bootstrap-cache
           emptyDir: {}
       {{- with .Values.affinity }}
       affinity:
