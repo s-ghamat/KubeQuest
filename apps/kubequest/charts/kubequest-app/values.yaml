@@ -15,6 +15,11 @@ serviceAccount:
 
 podAnnotations: {}
 
+secrets:
+  create: false
+  appSecretName: kubequest-app-app
+  dbSecretName: kubequest-app-db
+
 podSecurityContext:
   runAsNonRoot: true
   seccompProfile:
@@ -87,14 +92,11 @@ env:
   QUEUE_CONNECTION: sync
   SESSION_DRIVER: file
 
-secretEnv:
-  APP_KEY: change-me-laravel-app-key
+secretEnv: {}
 
 database:
   name: app_database
   user: app_user
-  password: app_password
-  rootPassword: app_root_password
 
 backup:
   enabled: true

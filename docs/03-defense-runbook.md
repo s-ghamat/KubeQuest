@@ -8,6 +8,8 @@ Run all commands from the repository root.
 kubectl get nodes -o wide
 kubectl label node ingress kubequest.io/role=ingress
 kubectl taint node ingress kubequest.io/role=ingress:NoSchedule
+kubectl label node monitoring kubequest.io/role=monitoring
+kubectl taint node monitoring kubequest.io/role=monitoring:NoSchedule
 ```
 
 ## Deploy Platform

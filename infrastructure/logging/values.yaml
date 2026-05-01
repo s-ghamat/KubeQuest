@@ -16,6 +16,13 @@ loki:
           period: 24h
 singleBinary:
   replicas: 1
+  nodeSelector:
+    kubequest.io/role: monitoring
+  tolerations:
+    - key: kubequest.io/role
+      operator: Equal
+      value: monitoring
+      effect: NoSchedule
   persistence:
     enabled: true
     size: 20Gi
@@ -28,6 +35,13 @@ singleBinary:
       memory: 1Gi
 gateway:
   enabled: true
+  nodeSelector:
+    kubequest.io/role: monitoring
+  tolerations:
+    - key: kubequest.io/role
+      operator: Equal
+      value: monitoring
+      effect: NoSchedule
   ingress:
     enabled: true
     ingressClassName: nginx

@@ -28,6 +28,7 @@ path before deploying.
 ## Deploy With Helm
 
 ```sh
+sh scripts/create-app-secrets.sh
 helm upgrade --install kubequest-app apps/kubequest/charts/kubequest-app \
   --namespace kubequest-app \
   --create-namespace \
@@ -37,8 +38,13 @@ helm upgrade --install kubequest-app apps/kubequest/charts/kubequest-app \
 ## Deploy With GitOps/Kustomize
 
 ```sh
+sh scripts/create-app-secrets.sh
 kustomize build --enable-helm apps/kubequest/gitops/overlays/dev | kubectl apply -f -
 ```
+
+The secret script generates `APP_KEY`, `mysql-password`, and
+`mysql-root-password` at deployment time unless you provide `APP_KEY`,
+`MYSQL_PASSWORD`, or `MYSQL_ROOT_PASSWORD` in the environment.
 
 ## Verify
 

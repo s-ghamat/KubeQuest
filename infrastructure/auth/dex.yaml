@@ -32,6 +32,12 @@ spec:
           ports:
             - name: http
               containerPort: 5556
+          env:
+            - name: OAUTH2_PROXY_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: oauth2-proxy-client
+                  key: client-secret
           volumeMounts:
             - name: config
               mountPath: /etc/dex
@@ -90,12 +96,20 @@ data:
           - https://auth.kubequest.local/oauth2/callback
         name: oauth2-proxy
         secretEnv: OAUTH2_PROXY_CLIENT_SECRET
+      - id: kubectl
+        redirectURIs:
+          - http://localhost:8000
+          - http://localhost:18000
+        name: kubectl
+        public: true
     enablePasswordDB: true
     staticPasswords:
       - email: admin@kubequest.local
         hash: "$2a$10$wlh4ZCfx63Yw9ws6YVHPeOAENzg2c8BAn/zPSnQwVL92Xar8OGJbK"
         username: admin
         userID: "00000000-0000-0000-0000-000000000001"
+        groups:
+          - kubequest-admins
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

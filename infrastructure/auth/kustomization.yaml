@@ -3,4 +3,4 @@ kind: Kustomization
 
 resources:
   - dex.yaml
-  - oauth2-proxy-values-secret.yaml
+  - kube-api-rbac.yaml

@@ -17,7 +17,7 @@ This document maps the subject requirements to repository deliverables.
 | Resource requests and limits | Deployment and chart values | `apps/kubequest/charts/kubequest-app` |
 | Redundancy | Replicas, anti-affinity, topology spread | `apps/kubequest/charts/kubequest-app` |
 | Persistent database storage | MySQL PVCs | `apps/kubequest/charts/kubequest-app` |
-| Database backups | CronJob using `pg_dump` | `apps/kubequest/gitops` |
+| Database backups | CronJob using `mysqldump` | `apps/kubequest/gitops` |
 | Validating webhook | Gatekeeper constraints | `infrastructure/policies` |
 | Authentication | Dex and oauth2-proxy | `infrastructure/auth` |
 

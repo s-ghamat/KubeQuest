@@ -27,7 +27,7 @@ spec:
                 - name: MYSQL_PWD
                   valueFrom:
                     secretKeyRef:
-                      name: {{ include "kubequest-app.fullname" . }}-db
+                      name: {{ .Values.secrets.dbSecretName }}
                       key: mysql-password
                 - name: MYSQL_HOST
                   value: {{ printf "%s-mysql" (include "kubequest-app.fullname" .) | quote }}

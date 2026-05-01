@@ -28,6 +28,14 @@ docs/                  # Setup, operations, and defense documentation
 scripts/               # Demo, verification, load, and rollback commands
 ```
 
+## Important Runbooks
+
+- `docs/01-platform-bootstrap.md` deploys the reusable infrastructure.
+- `docs/02-application-deployment.md` builds and deploys the Laravel app.
+- `docs/03-defense-runbook.md` lists the live defense commands.
+- `docs/04-aws-cluster-bootstrap.md` prepares the AWS VMs and Kubernetes OIDC.
+- `docs/05-requirements-checklist.md` maps the subject requirements to files.
+
 ## Delivery Strategy
 
 Each project step is committed independently so the defense can show a clear

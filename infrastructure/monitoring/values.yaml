@@ -3,6 +3,13 @@ defaultRules:
   create: true
 grafana:
   enabled: true
+  nodeSelector:
+    kubequest.io/role: monitoring
+  tolerations:
+    - key: kubequest.io/role
+      operator: Equal
+      value: monitoring
+      effect: NoSchedule
   admin:
     existingSecret: grafana-admin
     userKey: admin-user
@@ -28,6 +35,13 @@ grafana:
 prometheus:
   prometheusSpec:
     replicas: 2
+    nodeSelector:
+      kubequest.io/role: monitoring
+    tolerations:
+      - key: kubequest.io/role
+        operator: Equal
+        value: monitoring
+        effect: NoSchedule
     retention: 7d
     storageSpec:
       volumeClaimTemplate:
@@ -47,6 +61,13 @@ prometheus:
 alertmanager:
   alertmanagerSpec:
     replicas: 2
+    nodeSelector:
+      kubequest.io/role: monitoring
+    tolerations:
+      - key: kubequest.io/role
+        operator: Equal
+        value: monitoring
+        effect: NoSchedule
     resources:
       requests:
         cpu: 50m
@@ -55,6 +76,13 @@ alertmanager:
         cpu: 250m
         memory: 256Mi
 kube-state-metrics:
+  nodeSelector:
+    kubequest.io/role: monitoring
+  tolerations:
+    - key: kubequest.io/role
+      operator: Equal
+      value: monitoring
+      effect: NoSchedule
   resources:
     requests:
       cpu: 50m

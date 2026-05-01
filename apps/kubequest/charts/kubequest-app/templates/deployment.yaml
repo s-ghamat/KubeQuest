@@ -46,17 +46,17 @@ spec:
             - configMapRef:
                 name: {{ include "kubequest-app.fullname" . }}-config
             - secretRef:
-                name: {{ include "kubequest-app.fullname" . }}-app
+                name: {{ .Values.secrets.appSecretName }}
           env:
             - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "kubequest-app.fullname" . }}-db
+                  name: {{ .Values.secrets.dbSecretName }}
                   key: mysql-password
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "kubequest-app.fullname" . }}-db
+                  name: {{ .Values.secrets.dbSecretName }}
                   key: mysql-password
           readinessProbe:
             httpGet:

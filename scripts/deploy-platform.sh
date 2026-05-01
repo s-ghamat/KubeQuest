@@ -1,6 +1,8 @@
 #!/usr/bin/env sh
 set -eu
 
+kubectl apply -k infrastructure/namespaces
+sh scripts/create-platform-secrets.sh
 kustomize build --enable-helm clusters/aws/overlays/dev | kubectl apply -f -
 
 kubectl rollout status deployment/ingress-nginx-controller -n ingress-nginx
