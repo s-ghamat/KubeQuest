@@ -6,7 +6,7 @@ helmCharts:
     repo: https://open-policy-agent.github.io/gatekeeper/charts
     version: 3.21.0
     releaseName: gatekeeper
-    namespace: policy-system
+    namespace: gatekeeper-system
     valuesFile: values.yaml
 
 resources:

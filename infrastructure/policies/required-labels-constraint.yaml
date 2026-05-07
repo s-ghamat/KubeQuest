@@ -14,6 +14,15 @@ spec:
         kinds: ["Pod"]
       - apiGroups: ["apps"]
         kinds: ["Deployment", "StatefulSet", "DaemonSet"]
+    excludedNamespaces:
+      - kube-system
+      - gatekeeper-system
+      - policy-system
+      - ingress-nginx
+      - monitoring
+      - logging
+      - auth
+      - kubernetes-dashboard
   parameters:
     labels:
       - app.kubernetes.io/name

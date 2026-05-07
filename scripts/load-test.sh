@@ -18,3 +18,4 @@ while [ "$i" -lt "$REQUESTS" ]; do
 done
 
 kubectl get hpa -n kubequest-app
+kubectl top pods -n kubequest-app

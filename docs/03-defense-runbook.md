@@ -26,6 +26,19 @@ sh scripts/deploy-app.sh
 sh scripts/verify.sh
 ```
 
+## If PVCs Stay Pending
+
+If the AWS cluster has no default StorageClass, create local PVs from
+`infrastructure/storage/local-pvs.sample.yaml` after creating the host
+directories on the worker node.
+
+The live group-46 cluster used:
+
+```sh
+sudo mkdir -p /var/lib/kubequest/mysql /var/lib/kubequest/backups
+sudo chmod 777 /var/lib/kubequest/mysql /var/lib/kubequest/backups
+```
+
 ## Demonstrate Autoscaling
 
 Point `URL` to the ingress IP or load balancer address.
@@ -34,12 +47,30 @@ Point `URL` to the ingress IP or load balancer address.
 HOST=app.kubequest.local URL=http://INGRESS_IP/ REQUESTS=5000 CONCURRENCY=50 sh scripts/load-test.sh
 ```
 
+Metrics Server must be available for HPA. The platform deployment includes it;
+verify with:
+
+```sh
+kubectl top nodes
+kubectl get hpa -n kubequest-app
+```
+
 ## Demonstrate Broken Deployment And Rollback
 
 ```sh
 sh scripts/broken-deploy.sh || true
 sh scripts/rollback.sh
 ```
+
+## Demonstrate Policy Enforcement
+
+Gatekeeper denies pods that do not set CPU and memory requests and limits.
+
+```sh
+kubectl run no-resources-test -n kubequest-app --image=nginx --restart=Never
+```
+
+Expected result: the admission webhook rejects the pod.
 
 ## Commit Messages
 

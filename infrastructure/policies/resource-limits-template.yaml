@@ -12,29 +12,33 @@ spec:
     spec:
       names:
         kind: K8sRequiredResources
+      validation:
+        openAPIV3Schema:
+          type: object
+          properties:
+            limits:
+              type: array
+              items:
+                type: string
+            requests:
+              type: array
+              items:
+                type: string
   targets:
     - target: admission.k8s.gatekeeper.sh
       rego: |
         package k8srequiredresources
 
-        container := input.review.object.spec.containers[_]
-
         violation[{"msg": msg}] {
-          not container.resources.requests.cpu
-          msg := sprintf("container %s is missing cpu request", [container.name])
+          container := input.review.object.spec.containers[_]
+          required := input.parameters.limits[_]
+          not container.resources.limits[required]
+          msg := sprintf("container <%v> is missing required limit <%v>", [container.name, required])
         }
 
         violation[{"msg": msg}] {
-          not container.resources.requests.memory
-          msg := sprintf("container %s is missing memory request", [container.name])
-        }
-
-        violation[{"msg": msg}] {
-          not container.resources.limits.cpu
-          msg := sprintf("container %s is missing cpu limit", [container.name])
-        }
-
-        violation[{"msg": msg}] {
-          not container.resources.limits.memory
-          msg := sprintf("container %s is missing memory limit", [container.name])
+          container := input.review.object.spec.containers[_]
+          required := input.parameters.requests[_]
+          not container.resources.requests[required]
+          msg := sprintf("container <%v> is missing required request <%v>", [container.name, required])
         }

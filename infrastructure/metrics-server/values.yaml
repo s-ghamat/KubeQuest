@@ -1,0 +1,12 @@
+args:
+  # Required on the KubeQuest kubeadm nodes because kubelet serving
+  # certificates do not include a trusted CA chain for metrics-server.
+  - --kubelet-insecure-tls
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi

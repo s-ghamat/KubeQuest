@@ -7,6 +7,7 @@ This checklist maps KubeQuest v1.0.2 requirements to repository files.
 | Internal load balancer | Complete | `infrastructure/ingress-nginx` |
 | Kubernetes Dashboard | Complete | `infrastructure/dashboard`, `scripts/deploy-dashboard.sh` |
 | Metrics monitoring | Complete | `infrastructure/monitoring` |
+| Metrics API for HPA | Complete | `infrastructure/metrics-server` |
 | Logging stack | Complete | `infrastructure/logging` |
 | GitOps manifests | Complete | `clusters/aws`, `infrastructure`, `apps/kubequest/gitops` |
 | App converted from Docker Compose | Complete | `apps/kubequest/source`, `apps/kubequest/charts/kubequest-app` |
@@ -19,7 +20,7 @@ This checklist maps KubeQuest v1.0.2 requirements to repository files.
 | Kubernetes recommended labels | Complete | Kustomize labels and chart helper labels |
 | App replicas and affinity | Complete | `replicaCount`, anti-affinity, topology spread |
 | Database persistence | Complete | Bitnami MySQL PVC |
-| Database backups | Complete | MySQL backup CronJob |
+| Database backups | Complete | MySQL backup CronJob and `infrastructure/storage/local-pvs.sample.yaml` for clusters without a StorageClass |
 | Validating webhook | Complete | Gatekeeper and OPA constraints |
 | Tool authentication | Complete | Dex plus oauth2-proxy-protected ingresses |
 | Kubernetes API authentication | Complete | Dex `kubectl` OIDC client and API server runbook |

@@ -1,0 +1,60 @@
+# Copy this file and adjust node hostnames/paths when the cluster has no
+# default StorageClass. These PVs match the repository's default app release
+# name: kubequest-app.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: kubequest-app-mysql-pv
+  labels:
+    app.kubernetes.io/name: kubequest-app
+    app.kubernetes.io/component: database
+    app.kubernetes.io/part-of: kubequest
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  local:
+    path: /var/lib/kubequest/mysql
+  claimRef:
+    namespace: kubequest-app
+    name: data-kubequest-app-mysql-0
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - REPLACE_WITH_WORKER_NODE_HOSTNAME
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: kubequest-app-backup-pv
+  labels:
+    app.kubernetes.io/name: kubequest-app
+    app.kubernetes.io/component: backup
+    app.kubernetes.io/part-of: kubequest
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  local:
+    path: /var/lib/kubequest/backups
+  claimRef:
+    namespace: kubequest-app
+    name: kubequest-app-backups
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - REPLACE_WITH_WORKER_NODE_HOSTNAME

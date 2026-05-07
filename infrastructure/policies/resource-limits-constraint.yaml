@@ -12,3 +12,19 @@ spec:
     kinds:
       - apiGroups: [""]
         kinds: ["Pod"]
+    excludedNamespaces:
+      - kube-system
+      - gatekeeper-system
+      - policy-system
+      - ingress-nginx
+      - monitoring
+      - logging
+      - auth
+      - kubernetes-dashboard
+  parameters:
+    limits:
+      - cpu
+      - memory
+    requests:
+      - cpu
+      - memory

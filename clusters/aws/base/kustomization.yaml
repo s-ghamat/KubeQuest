@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - ../../../infrastructure/namespaces
+  - ../../../infrastructure/metrics-server
   - ../../../infrastructure/ingress-nginx
   - ../../../infrastructure/monitoring
   - ../../../infrastructure/logging
