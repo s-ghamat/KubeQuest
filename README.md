@@ -38,6 +38,7 @@ scripts/               # Demo, verification, load, and rollback commands
 - `docs/04-aws-cluster-bootstrap.md` prepares the AWS VMs and Kubernetes OIDC.
 - `docs/05-requirements-checklist.md` maps the subject requirements to files.
 - `docs/07-bonus-hardening.md` lists security and rollout bonus items.
+- `docs/08-complete-project-record.md` is the full A-to-Z delivery record.
 
 ## Delivery Strategy
 
