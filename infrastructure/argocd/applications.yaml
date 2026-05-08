@@ -1,0 +1,52 @@
+# Replace repoURL with your fork before applying Argo CD.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubequest-platform
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd
+    app.kubernetes.io/component: gitops
+    app.kubernetes.io/part-of: kubequest
+    app.kubernetes.io/managed-by: kustomize
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/REPLACE_ME/T-CLO-902-PAR_14.git
+    targetRevision: main
+    path: clusters/aws/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubequest-app
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd
+    app.kubernetes.io/component: gitops
+    app.kubernetes.io/part-of: kubequest
+    app.kubernetes.io/managed-by: kustomize
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/REPLACE_ME/T-CLO-902-PAR_14.git
+    targetRevision: main
+    path: apps/kubequest/gitops/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kubequest-app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

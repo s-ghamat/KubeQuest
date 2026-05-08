@@ -18,6 +18,8 @@ infrastructure/
   dashboard/           # Kubernetes Dashboard manifests
   monitoring/          # Prometheus and Grafana stack
   logging/             # Loki logging stack
+  cert-manager/        # Optional TLS certificate management bonus
+  argocd/              # Optional Argo CD GitOps bonus
   policies/            # OPA/Gatekeeper validating policies
   auth/                # Dex and OAuth proxy configuration
 apps/
@@ -35,6 +37,7 @@ scripts/               # Demo, verification, load, and rollback commands
 - `docs/03-defense-runbook.md` lists the live defense commands.
 - `docs/04-aws-cluster-bootstrap.md` prepares the AWS VMs and Kubernetes OIDC.
 - `docs/05-requirements-checklist.md` maps the subject requirements to files.
+- `docs/07-bonus-hardening.md` lists security and rollout bonus items.
 
 ## Delivery Strategy
 
@@ -53,7 +56,9 @@ evolution from an empty repository to a complete platform.
 10. Add application GitOps overlays with MySQL, persistence, backups,
     resources, affinity, replicas, and secrets.
 11. Add deployment, health-check, load-test, autoscaling, and rollback scripts.
-12. Finalize defense documentation.
+12. Add manifest security checks and image hardening bonuses.
+13. Add optional cert-manager, Argo CD, and private registry bonuses.
+14. Finalize defense documentation.
 
 ## First Deployment Command
 

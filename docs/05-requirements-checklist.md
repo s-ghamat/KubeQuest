@@ -29,6 +29,11 @@ This checklist maps KubeQuest v1.0.2 requirements to repository files.
 | Broken deployment and rollback | Complete | `scripts/broken-deploy.sh`, `scripts/rollback.sh` |
 | Network access reinforcement | Complete | App NetworkPolicy |
 | Zero-downtime deployment | Complete | RollingUpdate, PDB, HPA, readiness probe |
+| Helm and manifest security evaluation | Bonus complete | `scripts/security-audit.sh`, `docs/07-bonus-hardening.md` |
+| Lightweight Docker image | Bonus complete | optimized `apps/kubequest/source/Dockerfile` |
+| TLS/certificate management | Bonus complete | optional `infrastructure/cert-manager`, ingress TLS support |
+| Argo CD GitOps | Bonus complete | optional `infrastructure/argocd` |
+| Private registry pulls | Bonus complete | `privateRegistry` values and registry secret generation |
 
 ## Remaining Manual Inputs
 

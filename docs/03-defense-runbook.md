@@ -72,6 +72,27 @@ kubectl run no-resources-test -n kubequest-app --image=nginx --restart=Never
 
 Expected result: the admission webhook rejects the pod.
 
+## Demonstrate Bonus Security Audit
+
+```sh
+sh scripts/security-audit.sh
+```
+
+The script renders the app and platform manifests, lints the Helm chart, and
+uses optional local scanners when they are installed.
+
+## Demonstrate Optional Bonus Components
+
+Cert-manager and Argo CD are provided as optional bonus stacks:
+
+```sh
+kustomize build --enable-helm infrastructure/cert-manager
+kustomize build --enable-helm infrastructure/argocd
+```
+
+Do not apply Argo CD until `infrastructure/argocd/applications.yaml` points to
+the real repository URL.
+
 ## Commit Messages
 
 ```text

@@ -29,9 +29,14 @@ spec:
         {{- end }}
     spec:
       serviceAccountName: {{ include "kubequest-app.serviceAccountName" . }}
-      {{- with .Values.imagePullSecrets }}
+      {{- if or .Values.imagePullSecrets .Values.privateRegistry.enabled }}
       imagePullSecrets:
+        {{- if .Values.privateRegistry.enabled }}
+        - name: {{ .Values.privateRegistry.secretName }}
+        {{- end }}
+        {{- with .Values.imagePullSecrets }}
         {{- toYaml . | nindent 8 }}
+        {{- end }}
       {{- end }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}

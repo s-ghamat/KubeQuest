@@ -44,6 +44,9 @@ ingress:
   host: app.kubequest.local
   path: /
   annotations: {}
+  tls:
+    enabled: false
+    secretName: kubequest-app-tls
 
 networkPolicy:
   enabled: true
@@ -93,6 +96,10 @@ env:
   SESSION_DRIVER: file
 
 secretEnv: {}
+
+privateRegistry:
+  enabled: false
+  secretName: kubequest-registry
 
 database:
   name: app_database
