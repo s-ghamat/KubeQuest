@@ -39,6 +39,7 @@ scripts/               # Demo, verification, load, and rollback commands
 - `docs/05-requirements-checklist.md` maps the subject requirements to files.
 - `docs/07-bonus-hardening.md` lists security and rollout bonus items.
 - `docs/08-complete-project-record.md` is the full A-to-Z delivery record.
+- `docs/09-final-0-to-100-report.md` grades the project against the subject.
 
 ## Delivery Strategy
 
