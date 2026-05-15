@@ -618,4 +618,3 @@ kubectl get pods -A | egrep 'dex|oauth|gatekeeper|metrics|grafana|loki'
 If Dex/OAuth2-proxy is not running, present it as repository-ready and
 documented, not live-verified.
 
-Final grade estimate: **92/100**.
