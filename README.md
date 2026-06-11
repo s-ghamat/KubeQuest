@@ -1,77 +1,122 @@
 # KubeQuest
 
-KubeQuest is a Kubernetes infrastructure and application deployment project.
-The goal is to deploy a complete cluster platform with ingress, dashboard,
-monitoring, logging, policy validation, authentication, and a converted
-application delivered through Helm and GitOps.
+Kubernetes platform deployment with GitOps, Helm, monitoring, logging, ingress, authentication, and policy validation.
 
-## Repository Layout
+## Overview
+
+KubeQuest provides a complete Kubernetes infrastructure and application deployment setup.
+
+The project includes a cluster platform, reusable infrastructure manifests, a converted application deployment, operational scripts, and defense documentation.
+
+## Scope
+
+* Kubernetes cluster composition
+* Ingress controller
+* Kubernetes Dashboard
+* Monitoring with Prometheus and Grafana
+* Logging with Loki
+* Policy validation with OPA/Gatekeeper
+* Authentication with Dex and OAuth proxy
+* Application delivery with Helm
+* GitOps deployment structure
+* Operational scripts and runbooks
+* Optional hardening and bonus components
+
+## Repository Structure
 
 ```text
 clusters/
   aws/
-    base/              # Cluster-level Kustomize entrypoint
-    overlays/dev/      # Environment-specific composition
+    base/
+    overlays/dev/
+
 infrastructure/
-  namespaces/          # Shared namespaces and labels
-  ingress-nginx/       # Ingress controller manifests
-  dashboard/           # Kubernetes Dashboard manifests
-  monitoring/          # Prometheus and Grafana stack
-  logging/             # Loki logging stack
-  cert-manager/        # Optional TLS certificate management bonus
-  argocd/              # Optional Argo CD GitOps bonus
-  policies/            # OPA/Gatekeeper validating policies
-  auth/                # Dex and OAuth proxy configuration
+  namespaces/
+  ingress-nginx/
+  dashboard/
+  monitoring/
+  logging/
+  cert-manager/
+  argocd/
+  policies/
+  auth/
+
 apps/
   kubequest/
-    charts/            # Helm chart for the converted application
-    gitops/            # Kustomize deployment of the application
-docs/                  # Setup, operations, and defense documentation
-scripts/               # Demo, verification, load, and rollback commands
+    charts/
+    gitops/
+
+docs/
+scripts/
 ```
 
-## Important Runbooks
+## Documentation
 
-- `docs/01-platform-bootstrap.md` deploys the reusable infrastructure.
-- `docs/02-application-deployment.md` builds and deploys the Laravel app.
-- `docs/03-defense-runbook.md` lists the live defense commands.
-- `docs/04-aws-cluster-bootstrap.md` prepares the AWS VMs and Kubernetes OIDC.
-- `docs/05-requirements-checklist.md` maps the subject requirements to files.
-- `docs/07-bonus-hardening.md` lists security and rollout bonus items.
-- `docs/08-complete-project-record.md` is the full A-to-Z delivery record.
-- `docs/09-final-0-to-100-report.md` grades the project against the subject.
+| File                                 | Purpose                          |
+| ------------------------------------ | -------------------------------- |
+| `docs/01-platform-bootstrap.md`      | Platform bootstrap               |
+| `docs/02-application-deployment.md`  | Application build and deployment |
+| `docs/03-defense-runbook.md`         | Live defense commands            |
+| `docs/04-aws-cluster-bootstrap.md`   | AWS VM and Kubernetes OIDC setup |
+| `docs/05-requirements-checklist.md`  | Subject requirement mapping      |
+| `docs/07-bonus-hardening.md`         | Security and rollout bonus items |
+| `docs/08-complete-project-record.md` | Complete delivery record         |
+| `docs/09-final-0-to-100-report.md`   | Final project evaluation         |
 
-## Delivery Strategy
+## Deployment
 
-Each project step is committed independently so the defense can show a clear
-evolution from an empty repository to a complete platform.
-
-1. Scaffold the GitOps repository and documentation.
-2. Add Kubernetes namespaces and common metadata conventions.
-3. Add ingress-nginx as the internal load balancer entry point.
-4. Add Kubernetes Dashboard with authenticated access.
-5. Add kube-prometheus-stack for metrics and dashboards.
-6. Add Loki for application and system logs.
-7. Add OPA/Gatekeeper validation policies.
-8. Add Dex and OAuth proxy authentication layer.
-9. Convert the Docker Compose application into a Helm chart.
-10. Add application GitOps overlays with MySQL, persistence, backups,
-    resources, affinity, replicas, and secrets.
-11. Add deployment, health-check, load-test, autoscaling, and rollback scripts.
-12. Add manifest security checks and image hardening bonuses.
-13. Add optional cert-manager, Argo CD, and private registry bonuses.
-14. Finalize defense documentation.
-
-## First Deployment Command
-
-After the base manifests are added, deploy the cluster composition with:
+Apply the development cluster composition:
 
 ```sh
 kubectl apply -k clusters/aws/overlays/dev
 ```
 
-## Commit Message For This Step
+## Delivery Strategy
+
+The project is organized as a step-by-step GitOps delivery.
+
+Each major platform component is committed independently to show a clear progression from the initial scaffold to a complete Kubernetes platform.
+
+Delivery order:
+
+1. Repository scaffold and documentation
+2. Namespaces and metadata conventions
+3. Ingress controller
+4. Kubernetes Dashboard
+5. Monitoring stack
+6. Logging stack
+7. Policy validation
+8. Authentication layer
+9. Helm application conversion
+10. GitOps application overlays
+11. Deployment, verification, load-test, autoscaling, and rollback scripts
+12. Security checks and image hardening
+13. Optional cert-manager, Argo CD, and private registry
+14. Final defense documentation
+
+## Components
+
+| Area                  | Technology            |
+| --------------------- | --------------------- |
+| Cluster deployment    | Kubernetes, Kustomize |
+| Application packaging | Helm                  |
+| GitOps structure      | Kustomize overlays    |
+| Ingress               | ingress-nginx         |
+| Monitoring            | Prometheus, Grafana   |
+| Logging               | Loki                  |
+| Policies              | OPA/Gatekeeper        |
+| Authentication        | Dex, OAuth proxy      |
+| TLS                   | cert-manager          |
+| GitOps bonus          | Argo CD               |
+
+## Commit
+
+Initial scaffold commit:
 
 ```text
 chore: scaffold kubequest gitops repository
 ```
+
+## Author
+
+Setayesh Ghamat
