@@ -1,6 +1,6 @@
 # KubeQuest
 
-Kubernetes platform deployment with GitOps, Helm, monitoring, logging, ingress, authentication, and policy validation.
+Kubernetes platform deployment with GitOps, Helm, monitoring, logging, ingress, authentication and policy validation.
 
 ## Overview
 
